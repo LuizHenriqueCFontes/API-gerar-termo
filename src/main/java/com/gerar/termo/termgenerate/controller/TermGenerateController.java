@@ -27,7 +27,7 @@ public class TermGenerateController {
 		byte[] document = termGenerateService.generateTerm(request);
 		
 		return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, 
-				"attachament; filename=termo_responsabilidade.docx").
+				"attachment; filename=\"termo_responsabilidade.docx\"").
 				contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
 				.body(document);
 	}
