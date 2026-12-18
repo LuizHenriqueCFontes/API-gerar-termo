@@ -2,6 +2,7 @@ package com.gerar.termo.termgenerate.service;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 import org.springframework.stereotype.Service;
 
@@ -29,7 +30,9 @@ public class TermGenerateService {
 		
 		String generationDate = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 		
-		TermDocumentDataDTO data = new TermDocumentDataDTO(request.employe().name(), request.employe().cpf(), 
+		String employeNameUpper = request.employe().name().toUpperCase(Locale.ROOT);
+		
+		TermDocumentDataDTO data = new TermDocumentDataDTO(request.employe().name(), employeNameUpper, request.employe().cpf(), 
 				request.employe().address(), enterprise.getLegalName(), enterprise.getCnpj(), 
 				enterprise.getAddress(), enterprise.getCep(), enterprise.getCity(), 
 				enterprise.getState(), request.equipment().notebookModel(), 

@@ -3,6 +3,7 @@ package com.gerar.termo.termgenerate.dto;
 
 public record TermDocumentDataDTO(
 		String employeName,
+		String employeNameUpper,
 	    String employeCpf,
 	    String employeAddress,
 
